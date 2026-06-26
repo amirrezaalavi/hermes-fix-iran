@@ -37,7 +37,7 @@ Two changes eliminate the delay:
 ## IPs
 
 Resolved via Cloudflare DOH (`cloudflare-dns.com/dns-query?name=models.dev&type=A`)
-through `socks5h://127.0.0.1:10808`:
+through `socks5h://127.0.0.1:10808`(Setup via proxy server like V2rayN):
 
 ```
 104.26.8.108    models.dev
@@ -100,21 +100,8 @@ curl -s --proxy socks5h://127.0.0.1:10808 \
 
 Or use `unix/resolve.sh` (requires `curl` and `python3`).
 
-## How It Works
-
-```
-Before (slow):
-  Hermes boot → DNS lookup models.dev → ISP blocks → timeout (15-30s) → fallback to cache
-
-After (instant):
-  Hermes boot → /etc/hosts resolves models.dev → connect immediately → refresh cache
-```
 
 ## Notes
 
 - This only affects the **first boot** speed. Once the disk cache is warm,
   Hermes uses it regardless of network status.
-- The `models_dev_cache.json` file is 2.4MB and covers 144 providers.
-  It refreshes hourly when Hermes is running.
-- If you need Hermes to reach other Cloudflare-hosted sites, you may need
-  additional hosts entries. Use the re-resolve script to look them up.
